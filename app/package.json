@@ -1,0 +1,19 @@
+{
+  "name": "meetingapp-ui",
+  "version": "1.0.0",
+  "description": "App with App router",
+  "main": "index.js",
+  "scripts": {
+    "start": "node node_modules/@sap/approuter/approuter.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "meeting",
+    "fiori"
+  ],
+  "author": "rajeev",
+  "license": "ISC",
+  "dependencies": {
+    "@sap/approuter": "^21.1.0"
+  }
+}

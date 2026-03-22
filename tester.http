@@ -1,0 +1,54 @@
+### Get all Meetings
+GET http://localhost:4004/odata/v4/meeting/Meetings
+Accept: application/json
+Authorization: Basic rajeev:Welcome1
+
+### Get all Agendas
+GET http://localhost:4004/odata/v4/meeting/Agendas
+Accept: application/json
+Authorization: Basic rajeev:Welcome1
+
+### Expand agendas under a meeting
+GET http://localhost:4004/odata/v4/meeting/Meetings?$expand=agendas
+Accept: application/json
+Authorization: Basic rajeev:Welcome1
+
+### Get a single Meeting by KEY
+GET http://localhost:4004/odata/v4/meeting/Meetings(11111111-1111-1111-1111-111111111111)
+Accept: application/json
+
+### Create a new Meeting
+POST http://localhost:4004/odata/v4/meeting/Meetings
+Content-Type: application/json
+
+{
+  "MEETING_KEY": "99999999-9999-9999-9999-999999999999",
+  "MEETING_ID": 2001,
+  "MEETING_TYPE_KEY": "eeee1111-aaaa-bbbb-cccc-123456789000",
+  "MEETING_TYPE": "ONLINE",
+  "PRESENTATION_DURATION": 30,
+  "TOTAL_SLOTS": 8,
+  "BOOKED_SLOTS": 2,
+  "LOCATION": "Teams Online",
+  "MEETING_STATUS": 1,
+  "MEETING_ADMIN": "ADMIN003",
+  "MEETING_STARTING_AT": "20260318120000",
+  "MEETING_ENDING_AT": "20260318130000"
+}
+
+### Create an Agenda for the above Meeting
+POST http://localhost:4004/odata/v4/meeting/Agendas
+Content-Type: application/json
+
+{
+  "AGENDA_KEY": "aaaa2222-0000-0000-0000-000000000100",
+  "MEETING_KEY": "99999999-9999-9999-9999-999999999999",
+  "AGENDA_ID": 1,
+  "AGENDA_TYPE": 10,
+  "RFX_DESC": "New Online Meeting Agenda",
+  "CREATED_BY": "USER003",
+  "NOTES": "This is test agenda item",
+  "STARTING_AT": "20260318120000",
+  "ENDING_AT": "20260318123000"
+}
+``
